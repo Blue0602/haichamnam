@@ -71,34 +71,17 @@
         }
 
         @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
 
         @keyframes slideOutRight {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(100%);
-                opacity: 0;
-            }
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
         }
 
-        .slide-in {
-            animation: slideInRight 0.3s ease-out;
-        }
-
-        .slide-out {
-            animation: slideOutRight 0.3s ease-out;
-        }
+        .slide-in { animation: slideInRight 0.3s ease-out; }
+        .slide-out { animation: slideOutRight 0.3s ease-out; }
 
         .hero-text {
             font-weight: 900;
@@ -108,48 +91,28 @@
         }
 
         .tab-active {
-            border-bottom: 3px solid var(--matcha-green);
-            color: var(--matcha-green);
+            border-bottom: 2px solid var(--matcha-green);
+            color: var(--matcha-green) !important;
         }
 
-        .hidden-cart {
-            display: none !important;
-        }
-
-        .visible-cart {
-            display: block !important;
-        }
-
-        .floating-menu-hidden {
-            display: none !important;
-        }
-
-        .floating-menu-visible {
-            display: block !important;
-        }
-
-        .overlay-hidden {
-            display: none !important;
-        }
-
-        .overlay-visible {
-            display: block !important;
-        }
+        .hidden-cart { display: none !important; }
+        .visible-cart { display: block !important; }
+        .floating-menu-hidden { display: none !important; }
+        .floating-menu-visible { display: block !important; }
+        .overlay-hidden { display: none !important; }
+        .overlay-visible { display: block !important; }
     </style>
 </head>
 <body class="bg-white text-gray-900">
-    <!-- Header -->
     <header class="fixed top-0 left-0 right-0 bg-white z-50 border-b border-gray-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-            <!-- Logo -->
             <div class="flex items-center gap-2">
                 <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
-                    <span class="text-white font-bold text-lg">5:2</span>
+                    <span class="text-white font-bold text-lg">2.5</span>
                 </div>
                 <h1 class="font-black text-xl" style="color: var(--dark);">Hai Chấm Năm</h1>
             </div>
 
-            <!-- Menu -->
             <nav class="hidden md:flex items-center gap-8">
                 <a href="#home" class="font-medium hover:text-green-600 transition">Trang chủ</a>
                 <a href="#menu" class="font-medium hover:text-green-600 transition">Menu Đồ Uống</a>
@@ -157,7 +120,6 @@
                 <a href="#contact" class="font-medium hover:text-green-600 transition">Liên hệ</a>
             </nav>
 
-            <!-- Order Button -->
             <div class="flex items-center gap-4">
                 <button id="cartIconBtn" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border-2 border-gray-200 hover:border-green-600 transition relative">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,153 +136,116 @@
         </div>
     </header>
 
-    <!-- Hero Banner -->
     <section id="home" class="pt-32 pb-0 relative overflow-hidden bg-black">
-        <div class="absolute inset-0 opacity-40" style="background-image: url('/matcha-hero.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="absolute inset-0 opacity-40" style="background-image: url('matcha-hero.jpg'); background-size: cover; background-position: center;"></div>
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-white">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
                     <h2 class="hero-text text-white">Trải Nghiệm Matcha Tuyệt Vời</h2>
                     <p class="text-lg text-gray-300 leading-relaxed">Từng tách matcha được chế tác tỉ mỉ, mang đến cảm giác sạch, mới mẻ và năng động cho ngày của bạn.</p>
-                    <button class="px-8 py-3 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-full hover:shadow-xl transition transform hover:scale-105 text-base">
+                    <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" class="px-8 py-3 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-full hover:shadow-xl transition transform hover:scale-105 text-base">
                         Khám Phá Ngay
                     </button>
                 </div>
                 <div class="relative h-96 md:h-full">
-                    <img src="/matcha-hero.jpg" alt="Matcha Latte" class="w-full h-full object-cover rounded-2xl shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1582793988951-9aed550cbe4b?q=80&w=2000&auto=format&fit=crop" alt="Matcha Latte" class="w-full h-full object-cover rounded-2xl shadow-2xl">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Storytelling Block -->
     <section id="story" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-black text-center mb-16">Giới Thiệu Hai Chấm Năm</h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
                 <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
                     <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
-                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                        </svg>
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Nguyên Liệu Sạch</h3>
                     <p class="text-gray-600">100% matcha nguyên chất từ Nhật Bản, không pha trộn hóa chất</p>
                 </div>
-
-                <!-- Card 2 -->
                 <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
                     <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
-                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-                        </svg>
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Công Thức Độc Bản</h3>
-                    <p class="text-gray-600">Kết hợp đặc biệt tạo nên hương vị độc nhất vô nhị</p>
+                    <p class="text-gray-600">Hương vị độc bản không thể sao chép, kết hợp hoàn hảo nguyên liệu</p>
                 </div>
-
-                <!-- Card 3 -->
                 <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
                     <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
-                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.3-1.54c-.3-.36-.77-.36-1.07 0-.3.36-.3.92 0 1.28l1.84 2.18c.3.36.77.36 1.07 0l3.29-4.04c.3-.36.3-.92 0-1.28-.3-.37-.76-.37-1.07 0z"/>
-                        </svg>
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.3-1.54c-.3-.36-.77-.36-1.07 0-.3.36-.3.92 0 1.28l1.84 2.18c.3.36.77.36 1.07 0l3.29-4.04c.3-.36.3-.92 0-1.28-.3-.37-.76-.37-1.07 0z"/></svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Giao Hàng Siêu Tốc</h3>
-                    <p class="text-gray-600">Đảm bảo tươi ngon, giao trong vòng 30 phút</p>
+                    <p class="text-gray-600">Đảm bảo tươi ngon, luôn nóng hổi hoặc mát lạnh khi đến tay bạn</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Menu Section -->
     <section id="menu" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-black text-center mb-12">Menu Đồ Uống</h2>
 
-            <!-- Tabs -->
-            <div class="flex gap-4 mb-12 border-b border-gray-200 justify-center">
-                <button class="tab-btn py-3 px-6 font-bold transition tab-active" data-tab="matcha">
-                    Matcha
-                </button>
-                <button class="tab-btn py-3 px-6 font-bold transition text-gray-600" data-tab="houjicha">
-                    Houjicha
-                </button>
-                <button class="tab-btn py-3 px-6 font-bold transition text-gray-600" data-tab="coffee">
-                    Cà Phê
-                </button>
+            <div class="flex flex-wrap justify-center gap-4 mb-12 border-b border-gray-200 pb-2">
+                <button class="tab-btn py-2 px-4 font-bold transition tab-active text-green-600" data-tab="matcha">Matcha</button>
+                <button class="tab-btn py-2 px-4 font-bold transition text-gray-600 hover:text-green-600" data-tab="houjicha">Houjicha Latte</button>
+                <button class="tab-btn py-2 px-4 font-bold transition text-gray-600 hover:text-green-600" data-tab="cacao">Cacao Đậm Vị</button>
+                <button class="tab-btn py-2 px-4 font-bold transition text-gray-600 hover:text-green-600" data-tab="coffee">Cà Phê Xỉu Cái Đùng</button>
+                <button class="tab-btn py-2 px-4 font-bold transition text-gray-600 hover:text-green-600" data-tab="tea">Trà</button>
             </div>
 
-            <!-- Menu Items -->
             <div id="menuItems" class="grid md:grid-cols-2 gap-6">
-                <!-- Items will be inserted here by JavaScript -->
-            </div>
+                </div>
         </div>
     </section>
 
-    <!-- Social Proof Carousel -->
     <section class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-black text-center mb-12">Khách Hàng Nói Gì Về Chúng Tôi</h2>
-            
             <div class="relative">
                 <div class="overflow-hidden rounded-2xl">
                     <div id="carouselContainer" class="carousel-container">
-                        <!-- Reviews will be inserted here by JavaScript -->
-                    </div>
+                        </div>
                 </div>
-
-                <!-- Carousel Controls -->
                 <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-4xl font-black text-center mb-12">Liên Hệ Chúng Tôi</h2>
-            
             <div class="grid md:grid-cols-2 gap-8">
-                <!-- Store Info -->
                 <div class="space-y-6" id="storeInfo">
-                    <!-- Stores will be inserted here by JavaScript -->
-                </div>
+                    </div>
 
-                <!-- Map Placeholder -->
-                <div class="bg-gray-200 rounded-xl overflow-hidden h-96 flex items-center justify-center">
+                <div class="bg-gray-200 rounded-xl overflow-hidden h-96 flex items-center justify-center hover:shadow-lg transition">
                     <div class="text-center">
-                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
-                        <p class="text-gray-600">Google Maps Integration</p>
+                        <p class="text-gray-600 font-bold">Google Maps Chi Nhánh</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Floating Action Button -->
     <div id="floatingBtn" class="floating-action-btn" style="background: linear-gradient(135deg, var(--matcha-green) 0%, #9CCC65 100%);">
         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
             <path d="M19.95 21H4.05C2.92 21 2 20.08 2 18.95v-13.9C2 3.92 2.92 3 4.05 3h13.9c1.13 0 2.05.92 2.05 2.05v13.9c0 1.13-.92 2.05-2.05 2.05zm-5.08-18h-3.74v2.05h3.74V3zm5.08 3.08h-16.9v11.79h16.9V6.08zm-6.24 5.58l2.53 3.23h-2.1l-2.23-2.85-2.23 2.85h-2.1l2.53-3.23-2.53-3.23h2.1l2.23 2.85 2.23-2.85h2.1l-2.53 3.23z"/>
         </svg>
     </div>
 
-    <!-- Floating Menu -->
     <div id="floatingMenu" class="fixed bottom-24 right-8 z-40 space-y-3 floating-menu-hidden">
-        <a href="https://zalo.me/123456789" target="_blank" class="flex items-center justify-end gap-3 group">
+        <a href="https://zalo.me/0903456789" target="_blank" class="flex items-center justify-end gap-3 group">
             <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Zalo</span>
             <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
                 <svg class="w-7 h-7 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
@@ -336,7 +261,7 @@
                 </svg>
             </div>
         </a>
-        <a href="https://facebook.com/haichiamnam" target="_blank" class="flex items-center justify-end gap-3 group">
+        <a href="https://www.facebook.com/haichamnammatcha?locale=vi_VN" target="_blank" class="flex items-center justify-end gap-3 group">
             <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Facebook</span>
             <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
                 <svg class="w-7 h-7 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -344,7 +269,7 @@
                 </svg>
             </div>
         </a>
-        <a href="https://instagram.com/haichiamnam" target="_blank" class="flex items-center justify-end gap-3 group">
+        <a href="https://www.instagram.com/tiemtrahaichamnam/" target="_blank" class="flex items-center justify-end gap-3 group">
             <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Instagram</span>
             <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
                 <svg class="w-7 h-7 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
@@ -354,55 +279,35 @@
         </a>
     </div>
 
-    <!-- Cart Overlay -->
     <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 transition overlay-hidden"></div>
 
-    <!-- Slide-out Cart -->
     <div id="cartPanel" class="fixed right-0 top-0 h-screen w-full md:w-96 bg-white z-40 overflow-y-auto slide-out-cart hidden-cart">
         <div class="p-6 space-y-6">
-            <!-- Header -->
             <div class="flex items-center justify-between">
                 <h2 class="text-2xl font-black">Giỏ Hàng</h2>
                 <button id="closeCartBtn" class="p-2 hover:bg-gray-100 rounded-lg transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-
-            <!-- Cart Items -->
             <div id="cartItemsList" class="space-y-4">
                 <p class="text-center text-gray-500 py-8">Giỏ hàng trống</p>
             </div>
-
-            <!-- Discount Code -->
             <div class="space-y-2 pt-4 border-t">
                 <label class="block font-bold">Mã Giảm Giá</label>
                 <div class="flex gap-2">
                     <input id="discountInput" type="text" placeholder="Nhập mã..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
-                    <button id="applyDiscountBtn" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 font-bold rounded-lg transition">
-                        Áp dụng
-                    </button>
+                    <button id="applyDiscountBtn" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 font-bold rounded-lg transition">Áp dụng</button>
                 </div>
             </div>
-
-            <!-- Total -->
             <div class="space-y-3 pt-4 border-t">
-                <div class="flex justify-between">
-                    <span>Tạm tính:</span>
-                    <span id="subtotal">₫0</span>
-                </div>
+                <div class="flex justify-between"><span>Tạm tính:</span><span id="subtotal">₫0</span></div>
                 <div id="discountDisplay" class="flex justify-between text-green-600" style="display: none;">
-                    <span>Giảm giá:</span>
-                    <span id="discountAmount">-₫0</span>
+                    <span>Giảm giá:</span><span id="discountAmount">-₫0</span>
                 </div>
                 <div class="flex justify-between text-xl font-black">
-                    <span>Tổng:</span>
-                    <span id="total">₫0</span>
+                    <span>Tổng:</span><span id="total">₫0</span>
                 </div>
             </div>
-
-            <!-- Checkout Button -->
             <button id="checkoutBtn" class="w-full py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition opacity-50 cursor-not-allowed">
                 Thanh Toán
             </button>
@@ -410,7 +315,6 @@
     </div>
 
     <script>
-        // App State
         const appState = {
             activeTab: 'matcha',
             carouselIndex: 0,
@@ -418,67 +322,124 @@
             cart: [],
             discountCode: '',
             discountAmount: 0,
-
             menuData: {
                 matcha: [
-                    { id: 1, name: 'Matcha Latte', description: 'Matcha truyền thống pha với sữa', price: 45000 },
-                    { id: 2, name: 'Matcha Frappé', description: 'Matcha lạnh với đá và whipped cream', price: 55000 },
-                    { id: 3, name: 'Matcha Lemonade', description: 'Matcha kết hợp chanh tươi', price: 48000 },
-                    { id: 4, name: 'Matcha Cheesecake', description: 'Matcha với phô mai mịn', price: 60000 }
+                    { id: 1, name: 'Matcha latte sữa tươi', description: 'Matcha kết hợp sữa tươi nguyên bản', isMatcha: true, variants: [{type: 'Dòng Đài', price: 26000}, {type: 'Dòng Nhật', price: 29000, selected: true}, {type: 'Dòng MK4', price: 34000}, {type: 'Dòng Haru', price: 37000}] },
+                    { id: 2, name: 'Matcha latte Oatside', description: 'Sữa yến mạch Oatside thuần chay', isMatcha: true, variants: [{type: 'Dòng Đài', price: 27000}, {type: 'Dòng Nhật', price: 30000, selected: true}, {type: 'Dòng MK4', price: 36000}, {type: 'Dòng Haru', price: 39000}] },
+                    { id: 3, name: 'Matcha latte sữa gấu (L)', description: 'Size lớn, béo ngậy với sữa gấu', isMatcha: true, variants: [{type: 'Dòng Đài', price: 35000}, {type: 'Dòng Nhật', price: 39000, selected: true}, {type: 'Dòng MK4', price: 52000}, {type: 'Dòng Haru', price: 55000}] },
+                    { id: 4, name: 'Matcha latte dưa lưới', description: 'Trà xanh mix dưa lưới thanh mát', isMatcha: true, variants: [{type: 'Dòng Đài', price: 30000}, {type: 'Dòng Nhật', price: 32000, selected: true}, {type: 'Dòng MK4', price: 38000}, {type: 'Dòng Haru', price: 40000}] },
+                    { id: 5, name: 'Matcha latte xoài', description: 'Trà xanh mix xoài nhiệt đới', isMatcha: true, variants: [{type: 'Dòng Đài', price: 30000}, {type: 'Dòng Nhật', price: 32000, selected: true}, {type: 'Dòng MK4', price: 38000}, {type: 'Dòng Haru', price: 40000}] },
+                    { id: 6, name: 'Matcha latte dâu', description: 'Trà xanh mix dâu tây ngọt ngào', isMatcha: true, variants: [{type: 'Dòng Đài', price: 30000}, {type: 'Dòng Nhật', price: 32000, selected: true}, {type: 'Dòng MK4', price: 38000}, {type: 'Dòng Haru', price: 40000}] },
+                    { id: 7, name: 'Matcha caramel', description: 'Hương thơm nồng nàn của Caramel', isMatcha: true, variants: [{type: 'Dòng Đài', price: 30000}, {type: 'Dòng Nhật', price: 32000, selected: true}, {type: 'Dòng MK4', price: 38000}, {type: 'Dòng Haru', price: 40000}] },
+                    { id: 8, name: 'Matcha machiato', description: 'Lớp kem machiato béo ngậy', isMatcha: true, variants: [{type: 'Dòng Đài', price: 30000}, {type: 'Dòng Nhật', price: 32000, selected: true}, {type: 'Dòng MK4', price: 38000}, {type: 'Dòng Haru', price: 40000}] }
                 ],
                 houjicha: [
-                    { id: 5, name: 'Houjicha Latte', description: 'Houjicha pha với sữa thơm nồng', price: 42000 },
-                    { id: 6, name: 'Houjicha Frappé', description: 'Houjicha lạnh với đá', price: 52000 },
-                    { id: 7, name: 'Houjicha Affogato', description: 'Houjicha nóng với kem vanilla', price: 58000 },
-                    { id: 8, name: 'Houjicha Smoothie', description: 'Houjicha với trái cây tươi', price: 55000 }
+                    { id: 9, name: 'Houjicha latte', description: 'Trà rang Nhật Bản pha với sữa', price: 36000 },
+                    { id: 10, name: 'Houjicha latte oatside', description: 'Sữa yến mạch Oatside', price: 38000 },
+                    { id: 11, name: 'Houjicha sữa gấu (L)', description: 'Size lớn với sữa gấu', price: 52000 }
+                ],
+                cacao: [
+                    { id: 12, name: 'Cacao sữa', description: 'Cacao nguyên bản', price: 25000 },
+                    { id: 13, name: 'Cacao sữa tươi', description: 'Cacao đậm vị', price: 28000 },
+                    { id: 14, name: 'Cacao sữa hạt', description: 'Thơm ngon bổ dưỡng', price: 28000 },
+                    { id: 15, name: 'Cacao sữa gấu (L)', description: 'Size L béo ngậy', price: 32000 },
+                    { id: 16, name: 'Cacao kem muối', description: 'Cacao mặn nhẹ cực cuốn', price: 25000 },
+                    { id: 17, name: 'Cacao sữa tươi Caramel', description: 'Hương Caramel thơm nức', price: 28000 }
                 ],
                 coffee: [
-                    { id: 9, name: 'Espresso', description: 'Cà phê đen đậm đà', price: 38000 },
-                    { id: 10, name: 'Cappuccino', description: 'Cà phê với bột cacao', price: 45000 },
-                    { id: 11, name: 'Iced Americano', description: 'Cà phê đen lạnh', price: 40000 },
-                    { id: 12, name: 'Cortado', description: 'Cà phê pha sữa cân bằng', price: 42000 }
+                    { id: 18, name: 'Cà phê đá', description: 'Đen đá đậm đà', price: 20000 },
+                    { id: 19, name: 'Cà phê sữa', description: 'Nâu đá truyền thống', price: 25000 },
+                    { id: 20, name: 'Cà phê muối', description: 'Cà phê đặc trưng với lớp kem muối', price: 27000 },
+                    { id: 21, name: 'Cà phê Caramel', description: 'Cà phê hương Caramel', price: 28000 },
+                    { id: 22, name: 'Cà phê sữa gấu (L)', description: 'Sữa gấu đặc biệt size L', price: 37000 },
+                    { id: 23, name: 'Cà phê sữa tươi', description: 'Nhẹ nhàng thanh thoát', price: 28000 },
+                    { id: 24, name: 'Bạc xỉu', description: 'Ngọt ngào dễ uống', price: 25000 },
+                    { id: 25, name: 'Phindi hạnh nhân', description: 'Cà phê mix sữa hạnh nhân', price: 32000 }
+                ],
+                tea: [
+                    { id: 26, name: 'Trà trái cây nhiệt đới', description: 'Giải khát thanh mát', price: 30000 },
+                    { id: 27, name: 'Trà lài đác thơm', description: 'Hoa lài thanh tao mix đác', price: 30000 },
+                    { id: 28, name: 'Trà đào phúc bồn tử', description: 'Chua ngọt hấp dẫn', price: 32000 },
+                    { id: 29, name: 'Trà dưa lưới', description: 'Hương dưa lưới tươi mát', price: 30000 },
+                    { id: 30, name: 'Trà ổi hồng', description: 'Vị ổi hồng ngọt dịu', price: 30000 },
+                    { id: 31, name: 'Trà đào', description: 'Trà đào cam sả truyền thống', price: 30000 },
+                    { id: 32, name: 'Trà sữa Hai chấm năm', description: 'Trà sữa Signature', price: 30000 }
                 ]
             },
-
             reviews: [
                 { id: 1, text: 'Matcha tại Hai Chấm Năm quả thực tuyệt vời! Hương vị đặc biệt, không bao giờ uống ở đâu mà ngon bằng.', author: 'Nguyễn Thị Linh' },
-                { id: 2, text: 'Giao hàng siêu nhanh, chỉ 20 phút đã có được món ngon, tươi mới. Sẽ tiếp tục order thường xuyên.', author: 'Trần Văn Hùng' },
-                { id: 3, text: 'Không chỉ ngon, staff còn rất thân thiện. Quán có vibe tuyệt vời, perfect cho Instagram!', author: 'Phạm Minh Hoa' },
-                { id: 4, text: 'Giá hợp lý cho chất lượng tuyệt vời. Đã recommend cho bạn bè, ai cũng thích!', author: 'Lê Quốc Bảo' }
+                { id: 2, text: 'Giao hàng siêu nhanh, tươi mới. Sẽ tiếp tục order thường xuyên.', author: 'Trần Văn Hùng' },
+                { id: 3, text: 'Không chỉ ngon, staff còn rất thân thiện. Quán có vibe tuyệt vời!', author: 'Phạm Minh Hoa' },
+                { id: 4, text: 'Giá hợp lý cho chất lượng tuyệt vời. Đã recommend cho bạn bè!', author: 'Lê Quốc Bảo' }
             ],
-
             stores: [
                 { id: 1, name: 'Chi Nhánh 1 - Biên Hoà', address: '159 Hà Huy Giáp, Phường Quyết Thắng, TP. Biên Hoà, Đồng Nai', phone: '0903456789' },
                 { id: 2, name: 'Chi Nhánh 2 - Biên Hoà', address: '19 Đường D4, KDC D2D, Phường Thống Nhất, TP. Biên Hoà, Đồng Nai', phone: '0903456790' }
             ],
-
-            get cartCount() {
-                return this.cart.reduce((sum, item) => sum + item.quantity, 0);
-            },
-
-            get cartTotal() {
-                return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            },
-
-            getMenuItems() {
-                return this.menuData[this.activeTab] || [];
-            }
+            get cartCount() { return this.cart.reduce((sum, item) => sum + item.quantity, 0); },
+            get cartTotal() { return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0); },
+            getMenuItems() { return this.menuData[this.activeTab] || []; }
         };
 
-        // Utility Functions
-        function formatPrice(price) {
-            return '₫' + price.toLocaleString('vi-VN');
+        function formatPrice(price) { return price.toLocaleString('vi-VN') + 'đ'; }
+
+        // Render Menu Items
+        function renderMenuItems() {
+            const menuItemsContainer = document.getElementById('menuItems');
+            const items = appState.getMenuItems();
+            
+            menuItemsContainer.innerHTML = items.map(item => {
+                if (item.isMatcha) {
+                    const options = item.variants.map(v => 
+                        `<option value="${v.price}" ${v.selected ? 'selected' : ''}>${v.type} (${formatPrice(v.price)})</option>`
+                    ).join('');
+                    const defaultPrice = item.variants.find(v => v.selected).price;
+                    return `
+                    <div class="menu-item-card bg-white p-6 rounded-xl border border-gray-200" id="item-card-${item.id}">
+                        <div class="flex justify-between items-start mb-2">
+                            <div><h3 class="font-bold text-lg">${item.name}</h3><p class="text-sm text-gray-600 mb-2">${item.description}</p></div>
+                            <span class="text-lg font-bold text-green-600 price-display">${formatPrice(defaultPrice)}</span>
+                        </div>
+                        <div class="mb-3">
+                            <select onchange="updateVariantPrice(${item.id}, this)" class="w-full p-2 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-green-600">${options}</select>
+                        </div>
+                        <button onclick="addVariantToCart(${item.id})" class="w-full py-2 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition flex items-center justify-center gap-2">Thêm vào giỏ</button>
+                    </div>`;
+                } else {
+                    return `
+                    <div class="menu-item-card bg-white p-6 rounded-xl border border-gray-200">
+                        <div class="flex justify-between items-start mb-3">
+                            <div><h3 class="font-bold text-lg">${item.name}</h3><p class="text-sm text-gray-600">${item.description}</p></div>
+                            <span class="text-lg font-bold text-green-600">${formatPrice(item.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})" class="w-full py-2 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition flex items-center justify-center gap-2">Thêm vào giỏ</button>
+                    </div>`;
+                }
+            }).join('');
         }
 
-        function addToCart(item) {
+        window.updateVariantPrice = function(itemId, selectElement) {
+            const price = parseInt(selectElement.value);
+            const card = document.getElementById(`item-card-${itemId}`);
+            if (card) card.querySelector('.price-display').textContent = formatPrice(price);
+        };
+
+        window.addVariantToCart = function(itemId) {
+            const item = appState.menuData.matcha.find(i => i.id === itemId);
+            const card = document.getElementById(`item-card-${itemId}`);
+            const selectElement = card.querySelector('select');
+            const price = parseInt(selectElement.value);
+            const variantText = selectElement.options[selectElement.selectedIndex].text.split('(')[0].trim();
+            addToCart({ id: `${item.id}-${price}`, name: `${item.name} (${variantText})`, price: price });
+        };
+
+        window.addToCart = function(item) {
             const existing = appState.cart.find(c => c.id === item.id);
-            if (existing) {
-                existing.quantity++;
-            } else {
-                appState.cart.push({ ...item, quantity: 1 });
-            }
+            if (existing) existing.quantity++;
+            else appState.cart.push({ ...item, quantity: 1 });
             updateCartUI();
-        }
+            document.getElementById('cartIconBtn').click(); // Tự động mở giỏ hàng khi thêm món
+        };
 
         function updateCartUI() {
             const cartBadge = document.getElementById('cartBadge');
@@ -496,34 +457,26 @@
                 checkoutBtn.classList.remove('hover:shadow-lg');
             }
 
-            // Render cart items
             const cartItemsList = document.getElementById('cartItemsList');
             if (appState.cart.length === 0) {
                 cartItemsList.innerHTML = '<p class="text-center text-gray-500 py-8">Giỏ hàng trống</p>';
             } else {
-                cartItemsList.innerHTML = appState.cart.map(item => `
+                cartItemsList.innerHTML = appState.cart.map((item, index) => `
                     <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                        <div>
-                            <p class="font-semibold">${item.name}</p>
-                            <p class="text-sm text-gray-600">x${item.quantity}</p>
+                        <div><p class="font-semibold">${item.name}</p><p class="text-sm text-gray-600">x${item.quantity}</p></div>
+                        <div class="flex items-center gap-4">
+                            <p class="font-bold text-green-600">${formatPrice(item.price * item.quantity)}</p>
+                            <button onclick="appState.cart.splice(${index}, 1); updateCartUI()" class="text-red-500 hover:text-red-700 font-bold">✕</button>
                         </div>
-                        <p class="font-bold text-green-600">${formatPrice(item.price * item.quantity)}</p>
                     </div>
                 `).join('');
             }
-
-            // Update totals
             document.getElementById('subtotal').textContent = formatPrice(appState.cartTotal);
             document.getElementById('total').textContent = formatPrice(appState.cartTotal - appState.discountAmount);
         }
 
         function applyDiscount() {
-            const discounts = {
-                'SAVE10': 0.1,
-                'SAVE20': 0.2,
-                'HAI5': 0.15
-            };
-            
+            const discounts = { 'SAVE10': 0.1, 'SAVE20': 0.2, 'HAI5': 0.15 };
             const rate = discounts[appState.discountCode] || 0;
             appState.discountAmount = Math.floor(appState.cartTotal * rate);
 
@@ -531,156 +484,74 @@
             if (appState.discountAmount > 0) {
                 discountDisplay.style.display = 'flex';
                 document.getElementById('discountAmount').textContent = '-' + formatPrice(appState.discountAmount);
-            } else {
-                discountDisplay.style.display = 'none';
-            }
-
+            } else { discountDisplay.style.display = 'none'; }
             document.getElementById('total').textContent = formatPrice(appState.cartTotal - appState.discountAmount);
         }
 
-        // Menu Rendering
-        function renderMenuItems() {
-            const menuItemsContainer = document.getElementById('menuItems');
-            const items = appState.getMenuItems();
-            
-            menuItemsContainer.innerHTML = items.map(item => `
-                <div class="menu-item-card bg-white p-6 rounded-xl border border-gray-200">
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <h3 class="font-bold text-lg">${item.name}</h3>
-                            <p class="text-sm text-gray-600">${item.description}</p>
-                        </div>
-                        <span class="text-lg font-bold text-green-600">${formatPrice(item.price)}</span>
-                    </div>
-                    <button onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})" class="w-full py-2 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-                        </svg>
-                        Thêm
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        // Reviews Carousel
         function renderCarousel() {
-            const carouselContainer = document.getElementById('carouselContainer');
-            carouselContainer.innerHTML = appState.reviews.map(review => `
-                <div class="carousel-item">
-                    <div class="bg-gradient-to-br from-green-50 to-white p-8 md:p-12 min-h-64 flex flex-col justify-center">
-                        <div class="flex gap-1 mb-4">
-                            ${[...Array(5)].map(() => '<svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
-                        </div>
-                        <p class="text-xl text-gray-700 mb-6 italic">${review.text}</p>
-                        <p class="font-bold">${review.author}</p>
-                    </div>
-                </div>
+            document.getElementById('carouselContainer').innerHTML = appState.reviews.map(review => `
+                <div class="carousel-item"><div class="bg-gradient-to-br from-green-50 to-white p-8 md:p-12 min-h-64 flex flex-col justify-center">
+                    <div class="flex gap-1 mb-4">${[...Array(5)].map(() => '<svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}</div>
+                    <p class="text-xl text-gray-700 mb-6 italic">${review.text}</p><p class="font-bold">${review.author}</p>
+                </div></div>
             `).join('');
-
             updateCarouselPosition();
         }
 
-        function updateCarouselPosition() {
-            const container = document.getElementById('carouselContainer');
-            container.style.transform = `translateX(-${appState.carouselIndex * 100}%)`;
-        }
+        function updateCarouselPosition() { document.getElementById('carouselContainer').style.transform = `translateX(-${appState.carouselIndex * 100}%)`; }
 
-        // Stores Rendering
         function renderStores() {
-            const storeInfo = document.getElementById('storeInfo');
-            storeInfo.innerHTML = appState.stores.map(store => `
+            document.getElementById('storeInfo').innerHTML = appState.stores.map(store => `
                 <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg transition">
                     <h3 class="font-bold text-lg mb-4">${store.name}</h3>
-                    <p class="text-gray-600 mb-3 flex items-start gap-3">
-                        <svg class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                        </svg>
-                        <span class="text-sm">${store.address}</span>
-                    </p>
-                    <p class="text-gray-600 flex items-center gap-3">
-                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
-                        </svg>
-                        <a href="tel:${store.phone}" class="hover:text-green-600 transition">${store.phone}</a>
-                    </p>
+                    <p class="text-gray-600 mb-3 flex items-start gap-3"><svg class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span class="text-sm">${store.address}</span></p>
+                    <p class="text-gray-600 flex items-center gap-3"><svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><a href="tel:${store.phone}" class="hover:text-green-600 transition">${store.phone}</a></p>
                 </div>
             `).join('');
         }
 
-        // Event Listeners
         document.addEventListener('DOMContentLoaded', () => {
-            // Initial render
-            renderMenuItems();
-            renderCarousel();
-            renderStores();
+            renderMenuItems(); renderCarousel(); renderStores(); updateCartUI();
 
-            // Tab switching
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     document.querySelectorAll('.tab-btn').forEach(b => {
-                        b.classList.remove('tab-active', 'text-green-600');
+                        b.classList.remove('tab-active', 'text-green-600', 'border-b-2', 'border-green-600');
                         b.classList.add('text-gray-600');
                     });
-                    e.target.classList.add('tab-active', 'text-green-600');
+                    e.target.classList.add('tab-active', 'text-green-600', 'border-b-2', 'border-green-600');
                     appState.activeTab = e.target.dataset.tab;
                     renderMenuItems();
                 });
             });
 
-            // Carousel controls
-            document.getElementById('prevBtn').addEventListener('click', () => {
-                appState.carouselIndex = appState.carouselIndex > 0 ? appState.carouselIndex - 1 : appState.reviews.length - 1;
-                updateCarouselPosition();
-            });
+            document.getElementById('prevBtn').addEventListener('click', () => { appState.carouselIndex = appState.carouselIndex > 0 ? appState.carouselIndex - 1 : appState.reviews.length - 1; updateCarouselPosition(); });
+            document.getElementById('nextBtn').addEventListener('click', () => { appState.carouselIndex = appState.carouselIndex < appState.reviews.length - 1 ? appState.carouselIndex + 1 : 0; updateCarouselPosition(); });
 
-            document.getElementById('nextBtn').addEventListener('click', () => {
-                appState.carouselIndex = appState.carouselIndex < appState.reviews.length - 1 ? appState.carouselIndex + 1 : 0;
-                updateCarouselPosition();
-            });
-
-            // Floating menu
             document.getElementById('floatingBtn').addEventListener('click', () => {
                 appState.floatingMenuOpen = !appState.floatingMenuOpen;
-                const floatingMenu = document.getElementById('floatingMenu');
-                if (appState.floatingMenuOpen) {
-                    floatingMenu.classList.remove('floating-menu-hidden');
-                    floatingMenu.classList.add('floating-menu-visible');
-                } else {
-                    floatingMenu.classList.add('floating-menu-hidden');
-                    floatingMenu.classList.remove('floating-menu-visible');
-                }
+                const menu = document.getElementById('floatingMenu');
+                if (appState.floatingMenuOpen) { menu.classList.remove('floating-menu-hidden'); menu.classList.add('floating-menu-visible'); } 
+                else { menu.classList.add('floating-menu-hidden'); menu.classList.remove('floating-menu-visible'); }
             });
 
-            // Cart management
             document.getElementById('cartIconBtn').addEventListener('click', () => {
-                const cartPanel = document.getElementById('cartPanel');
-                const cartOverlay = document.getElementById('cartOverlay');
-                cartPanel.classList.remove('hidden-cart');
-                cartPanel.classList.add('visible-cart', 'slide-in');
-                cartOverlay.classList.remove('overlay-hidden');
-                cartOverlay.classList.add('overlay-visible');
+                document.getElementById('cartPanel').classList.replace('hidden-cart', 'visible-cart');
+                document.getElementById('cartPanel').classList.add('slide-in');
+                document.getElementById('cartOverlay').classList.replace('overlay-hidden', 'overlay-visible');
             });
 
+            const closeCart = () => {
+                document.getElementById('cartPanel').classList.replace('visible-cart', 'hidden-cart');
+                document.getElementById('cartOverlay').classList.replace('overlay-visible', 'overlay-hidden');
+            };
             document.getElementById('closeCartBtn').addEventListener('click', closeCart);
             document.getElementById('cartOverlay').addEventListener('click', closeCart);
 
-            function closeCart() {
-                const cartPanel = document.getElementById('cartPanel');
-                const cartOverlay = document.getElementById('cartOverlay');
-                cartPanel.classList.add('hidden-cart');
-                cartPanel.classList.remove('visible-cart');
-                cartOverlay.classList.add('overlay-hidden');
-                cartOverlay.classList.remove('overlay-visible');
-            }
-
-            // Discount
             document.getElementById('applyDiscountBtn').addEventListener('click', () => {
-                appState.discountCode = document.getElementById('discountInput').value;
+                appState.discountCode = document.getElementById('discountInput').value.toUpperCase();
                 applyDiscount();
             });
-
-            // Initial UI update
-            updateCartUI();
         });
     </script>
 </body>
