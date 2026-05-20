@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hai Chấm Năm - Matcha Experience</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         :root {
             --matcha-green: #7CB342;
@@ -50,598 +49,639 @@
             box-shadow: 0 12px 24px rgba(124, 179, 66, 0.15);
         }
 
-        .floating-btn {
-            animation: pulse 2s infinite;
+        .floating-action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                box-shadow: 0 0 0 0 rgba(124, 179, 66, 0.7);
+        .floating-action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(124, 179, 66, 0.3);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
             }
-            50% {
-                box-shadow: 0 0 0 10px rgba(124, 179, 66, 0);
+            to {
+                transform: translateX(0);
+                opacity: 1;
             }
         }
 
-        .sticky-nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(124, 179, 66, 0.1);
-        }
-
-        .badge-counter {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-        }
-
-        @media (max-width: 768px) {
-            .carousel-item {
-                flex: 0 0 90%;
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
             }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .slide-in {
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .slide-out {
+            animation: slideOutRight 0.3s ease-out;
+        }
+
+        .hero-text {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid var(--matcha-green);
+            color: var(--matcha-green);
+        }
+
+        .hidden-cart {
+            display: none !important;
+        }
+
+        .visible-cart {
+            display: block !important;
+        }
+
+        .floating-menu-hidden {
+            display: none !important;
+        }
+
+        .floating-menu-visible {
+            display: block !important;
+        }
+
+        .overlay-hidden {
+            display: none !important;
+        }
+
+        .overlay-visible {
+            display: block !important;
         }
     </style>
 </head>
-<body class="bg-white font-sans text-gray-900" x-data="appData()">
-    <!-- Header Sticky -->
-    <header class="sticky top-0 z-50 sticky-nav">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+<body class="bg-white text-gray-900">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- Logo -->
             <div class="flex items-center gap-2">
-                <div class="text-2xl font-bold matcha-gradient bg-clip-text text-transparent">Hai Chấm Năm</div>
+                <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">5:2</span>
+                </div>
+                <h1 class="font-black text-xl" style="color: var(--dark);">Hai Chấm Năm</h1>
             </div>
-            
-            <!-- Desktop Menu -->
+
+            <!-- Menu -->
             <nav class="hidden md:flex items-center gap-8">
-                <a href="#home" class="text-gray-700 hover:text-green-700 font-medium transition">Trang chủ</a>
-                <a href="#menu" class="text-gray-700 hover:text-green-700 font-medium transition">Menu Đồ Uống</a>
-                <a href="#story" class="text-gray-700 hover:text-green-700 font-medium transition">Câu chuyện thương hiệu</a>
-                <a href="#stores" class="text-gray-700 hover:text-green-700 font-medium transition">Cửa hàng</a>
-                <a href="#franchise" class="text-gray-700 hover:text-green-700 font-medium transition">Nhượng quyền</a>
+                <a href="#home" class="font-medium hover:text-green-600 transition">Trang chủ</a>
+                <a href="#menu" class="font-medium hover:text-green-600 transition">Menu Đồ Uống</a>
+                <a href="#story" class="font-medium hover:text-green-600 transition">Giới thiệu</a>
+                <a href="#contact" class="font-medium hover:text-green-600 transition">Liên hệ</a>
             </nav>
 
-            <!-- Actions -->
+            <!-- Order Button -->
             <div class="flex items-center gap-4">
-                <button @click="toggleMenu()" class="md:hidden text-gray-700">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-                <button class="hidden md:inline-block px-6 py-2 bg-green-700 text-white rounded-full hover:bg-green-800 font-semibold transition transform hover:scale-105">
-                    Order Ngay
-                </button>
-                <button @click="toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-full transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button id="cartIconBtn" class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border-2 border-gray-200 hover:border-green-600 transition relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
-                    <span class="badge-counter bg-green-700 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center" x-show="cartItems.length > 0" x-text="cartItems.length"></span>
+                    <span id="cartBadge" class="absolute -top-2 -right-2 w-5 h-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center font-bold hidden">
+                        <span id="cartCount">0</span>
+                    </span>
                 </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div x-show="mobileMenuOpen" class="md:hidden border-t border-gray-200 bg-white" x-transition>
-            <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4">
-                <a href="#home" class="text-gray-700 hover:text-green-700 font-medium">Trang chủ</a>
-                <a href="#menu" class="text-gray-700 hover:text-green-700 font-medium">Menu Đồ Uống</a>
-                <a href="#story" class="text-gray-700 hover:text-green-700 font-medium">Câu chuyện thương hiệu</a>
-                <a href="#stores" class="text-gray-700 hover:text-green-700 font-medium">Cửa hàng</a>
-                <a href="#franchise" class="text-gray-700 hover:text-green-700 font-medium">Nhượng quyền</a>
-                <button class="w-full px-4 py-2 bg-green-700 text-white rounded-full hover:bg-green-800 font-semibold">
+                <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" class="px-6 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-full hover:shadow-lg transition transform hover:scale-105 text-sm">
                     Order Ngay
                 </button>
-            </nav>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Banner with Parallax -->
-    <section id="home" class="parallax h-screen flex items-center justify-center text-center text-white overflow-hidden" style="background-image: url('/matcha-hero.jpg')">
-        <div class="absolute inset-0 bg-black/40 z-10"></div>
-        <div class="relative z-20 px-4 max-w-4xl mx-auto">
-            <h1 class="text-6xl md:text-7xl font-black mb-6 leading-tight">Trải nghiệm Matcha tuyệt vời</h1>
-            <p class="text-xl md:text-2xl mb-8 font-light">Từ những lá matcha nguyên chất nhất, đến ly nước tuyệt hảo nhất</p>
-            <button class="px-8 py-4 bg-green-700 hover:bg-green-800 text-white font-bold text-lg rounded-full transition transform hover:scale-110 shadow-lg">
-                Khám phá Menu
-            </button>
+    <!-- Hero Banner -->
+    <section id="home" class="pt-32 pb-0 relative overflow-hidden bg-black">
+        <div class="absolute inset-0 opacity-40" style="background-image: url('/matcha-hero.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-white">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="hero-text text-white">Trải Nghiệm Matcha Tuyệt Vời</h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">Từng tách matcha được chế tác tỉ mỉ, mang đến cảm giác sạch, mới mẻ và năng động cho ngày của bạn.</p>
+                    <button class="px-8 py-3 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-full hover:shadow-xl transition transform hover:scale-105 text-base">
+                        Khám Phá Ngay
+                    </button>
+                </div>
+                <div class="relative h-96 md:h-full">
+                    <img src="/matcha-hero.jpg" alt="Matcha Latte" class="w-full h-full object-cover rounded-2xl shadow-2xl">
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Storytelling Block -->
-    <section id="story" class="py-20 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Tại sao chọn Hai Chấm Năm?</h2>
-            <p class="text-center text-gray-600 mb-16 text-lg">Ba yếu tố chính làm nên chúng tôi</p>
-            
+    <section id="story" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-black text-center mb-16">Giới Thiệu Hai Chấm Năm</h2>
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition text-center">
-                    <div class="mb-6 flex justify-center">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-700 rounded-full flex items-center justify-center text-3xl">
-                            🌿
-                        </div>
+                <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-4">Nguyên liệu Sạch</h3>
-                    <p class="text-gray-600">100% matcha nguyên chất từ Nhật Bản, không hóa chất, không phụ gia</p>
+                    <h3 class="text-xl font-bold mb-2">Nguyên Liệu Sạch</h3>
+                    <p class="text-gray-600">100% matcha nguyên chất từ Nhật Bản, không pha trộn hóa chất</p>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition text-center">
-                    <div class="mb-6 flex justify-center">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-700 rounded-full flex items-center justify-center text-3xl">
-                            ⚡
-                        </div>
+                <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-4">Công thức Độc bản</h3>
-                    <p class="text-gray-600">Kỹ thuật pha chế độc quyền, 10 năm nghiên cứu, hương vị độc bản không thể sao chép</p>
+                    <h3 class="text-xl font-bold mb-2">Công Thức Độc Bản</h3>
+                    <p class="text-gray-600">Kết hợp đặc biệt tạo nên hương vị độc nhất vô nhị</p>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition text-center">
-                    <div class="mb-6 flex justify-center">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-700 rounded-full flex items-center justify-center text-3xl">
-                            🚀
-                        </div>
+                <div class="bg-gray-50 p-8 rounded-2xl text-center hover:shadow-xl transition">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.3-1.54c-.3-.36-.77-.36-1.07 0-.3.36-.3.92 0 1.28l1.84 2.18c.3.36.77.36 1.07 0l3.29-4.04c.3-.36.3-.92 0-1.28-.3-.37-.76-.37-1.07 0z"/>
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-4">Giao hàng Siêu tốc</h3>
-                    <p class="text-gray-600">Cam kết delivery trong 30 phút, luôn tươi mới, luôn nóng hổi</p>
+                    <h3 class="text-xl font-bold mb-2">Giao Hàng Siêu Tốc</h3>
+                    <p class="text-gray-600">Đảm bảo tươi ngon, giao trong vòng 30 phút</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Menu Section -->
-    <section id="menu" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Menu Thức Uống</h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">Khám phá bộ sưu tập đồ uống độc đáo</p>
+    <section id="menu" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-black text-center mb-12">Menu Đồ Uống</h2>
 
-            <!-- Tab Navigation -->
-            <div class="flex justify-center gap-4 mb-12" x-data="{ activeTab: 'matcha' }">
-                <button @click="activeTab = 'matcha'" :class="activeTab === 'matcha' ? 'bg-green-700 text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-3 rounded-full font-bold transition">
+            <!-- Tabs -->
+            <div class="flex gap-4 mb-12 border-b border-gray-200 justify-center">
+                <button class="tab-btn py-3 px-6 font-bold transition tab-active" data-tab="matcha">
                     Matcha
                 </button>
-                <button @click="activeTab = 'houjicha'" :class="activeTab === 'houjicha' ? 'bg-green-700 text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-3 rounded-full font-bold transition">
+                <button class="tab-btn py-3 px-6 font-bold transition text-gray-600" data-tab="houjicha">
                     Houjicha
                 </button>
-                <button @click="activeTab = 'coffee'" :class="activeTab === 'coffee' ? 'bg-green-700 text-white' : 'bg-gray-200 text-gray-700'" class="px-6 py-3 rounded-full font-bold transition">
-                    Cà phê
+                <button class="tab-btn py-3 px-6 font-bold transition text-gray-600" data-tab="coffee">
+                    Cà Phê
                 </button>
             </div>
 
-            <!-- Menu Items Grid -->
-            <div class="grid md:grid-cols-2 gap-6" x-data="{ activeTab: 'matcha' }">
-                <!-- Matcha Items -->
-                <template x-if="activeTab === 'matcha'">
-                    <div class="contents">
-                        <div class="menu-item-card bg-white border-2 border-green-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Matcha Latte</h3>
-                                    <p class="text-gray-600 text-sm">Matcha + Sữa tươi + Đá</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">45.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Vị matcha nguyên chất kết hợp mềm mại với sữa tươi</p>
-                            <button @click="addToCart('Matcha Latte', 45000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-green-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Matcha Frappé</h3>
-                                    <p class="text-gray-600 text-sm">Matcha + Kem + Đá</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">52.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Mát lạnh, sánh mịn, tươi mới</p>
-                            <button @click="addToCart('Matcha Frappé', 52000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-green-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Matcha Đá Nóng</h3>
-                                    <p class="text-gray-600 text-sm">Matcha + Nước ấm + Đá</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">38.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Đơn giản, thanh lịch, đậm vị</p>
-                            <button @click="addToCart('Matcha Đá Nóng', 38000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-green-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Matcha Yogurt</h3>
-                                    <p class="text-gray-600 text-sm">Matcha + Sữa Chua + Mật ong</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">58.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Vị chua ngọt, bổ dưỡng, sang trọng</p>
-                            <button @click="addToCart('Matcha Yogurt', 58000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-                    </div>
-                </template>
-
-                <!-- Houjicha Items -->
-                <template x-if="activeTab === 'houjicha'">
-                    <div class="contents">
-                        <div class="menu-item-card bg-white border-2 border-amber-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Houjicha Latte</h3>
-                                    <p class="text-gray-600 text-sm">Houjicha + Sữa tươi</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">48.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Hương thơm đặc trưng, êm dịu, ấm áp</p>
-                            <button @click="addToCart('Houjicha Latte', 48000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Houjicha Frappé</h3>
-                                    <p class="text-gray-600 text-sm">Houjicha + Kem + Đá</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">55.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Lạnh mát, hương thơm rang mộc, tươi mới</p>
-                            <button @click="addToCart('Houjicha Frappé', 55000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Houjicha Nóng</h3>
-                                    <p class="text-gray-600 text-sm">Houjicha + Nước ấm</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">42.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Truyền thống, lành tính, thơm nức</p>
-                            <button @click="addToCart('Houjicha Nóng', 42000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-100 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Houjicha Chocolate</h3>
-                                    <p class="text-gray-600 text-sm">Houjicha + Sô cô la</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">56.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Kết hợp độc đáo, ngon tuyệt vời</p>
-                            <button @click="addToCart('Houjicha Chocolate', 56000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-                    </div>
-                </template>
-
-                <!-- Coffee Items -->
-                <template x-if="activeTab === 'coffee'">
-                    <div class="contents">
-                        <div class="menu-item-card bg-white border-2 border-amber-900 border-opacity-20 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Espresso</h3>
-                                    <p class="text-gray-600 text-sm">Cà phê espresso đỏ</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">35.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Đậm đà, mạnh mẽ, đen sâu</p>
-                            <button @click="addToCart('Espresso', 35000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-900 border-opacity-20 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Cappuccino</h3>
-                                    <p class="text-gray-600 text-sm">Espresso + Sữa tươi + Bột cacao</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">48.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Cân bằng hoàn hảo giữa cà phê và sữa</p>
-                            <button @click="addToCart('Cappuccino', 48000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-900 border-opacity-20 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Americano</h3>
-                                    <p class="text-gray-600 text-sm">Espresso + Nước nóng</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">38.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Cà phê đơn sơ, nguyên chất, sâu lắng</p>
-                            <button @click="addToCart('Americano', 38000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-
-                        <div class="menu-item-card bg-white border-2 border-amber-900 border-opacity-20 p-6 rounded-xl">
-                            <div class="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 class="text-xl font-bold">Iced Coffee</h3>
-                                    <p class="text-gray-600 text-sm">Espresso + Sữa đặc + Đá</p>
-                                </div>
-                                <span class="text-lg font-bold text-green-700">42.000đ</span>
-                            </div>
-                            <p class="text-gray-600 mb-4">Lạnh mát, đậm đà, độc đáo</p>
-                            <button @click="addToCart('Iced Coffee', 42000)" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-2 rounded-lg flex items-center justify-center gap-2 transition">
-                                <span>+</span> <span>Thêm vào giỏ</span>
-                            </button>
-                        </div>
-                    </div>
-                </template>
+            <!-- Menu Items -->
+            <div id="menuItems" class="grid md:grid-cols-2 gap-6">
+                <!-- Items will be inserted here by JavaScript -->
             </div>
         </div>
     </section>
 
     <!-- Social Proof Carousel -->
-    <section class="py-20 bg-gradient-to-r from-green-50 to-green-100">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Khách hàng nói gì?</h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">Hơn 50.000+ khách hàng hài lòng</p>
-
-            <div class="relative" x-data="{ carouselIndex: 0, reviews: [{name: 'Trần Bảo', rating: 5, text: 'Matcha latte tuyệt vời! Hương vị sạch, mượt mà. Chắc chắn sẽ order lại.'}, {name: 'Lê Hương', rating: 5, text: 'Giao hàng nhanh, đóng gói đẹp, sản phẩm chất lượng cao. Yêu tinh bạn!'}, {name: 'Nguyễn Minh', rating: 5, text: 'Lần đầu uống matcha nhưng công thức này quá ấn tượng. Giá cả cũng tốt.'}, {name: 'Phạm Thu', rating: 5, text: 'Houjicha Latte đúng chuẩn Nhật. Mình đã tìm được quán yêu thích rồi!'}, {name: 'Đặng Long', rating: 5, text: 'Service tuyệt vời, đồ uống ngon, nhân viên lịch sự. 5 sao không nghi ngờ'}] }">
-                <div class="carousel-container" :style="`transform: translateX(calc(-${carouselIndex * 100}%))`">
-                    <template x-for="(review, idx) in reviews" :key="idx">
-                        <div class="carousel-item px-4">
-                            <div class="bg-white p-8 rounded-2xl shadow-lg max-w-md mx-auto">
-                                <div class="flex items-center gap-4 mb-4">
-                                    <div class="w-12 h-12 bg-green-700 text-white rounded-full flex items-center justify-center font-bold text-lg" x-text="review.name.charAt(0)"></div>
-                                    <div>
-                                        <p class="font-bold" x-text="review.name"></p>
-                                        <div class="flex gap-1">
-                                            <template x-for="i in 5">
-                                                <span class="text-yellow-400">⭐</span>
-                                            </template>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="text-gray-600 italic" x-text="`"${review.text}"`"></p>
-                            </div>
-                        </div>
-                    </template>
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-black text-center mb-12">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+            
+            <div class="relative">
+                <div class="overflow-hidden rounded-2xl">
+                    <div id="carouselContainer" class="carousel-container">
+                        <!-- Reviews will be inserted here by JavaScript -->
+                    </div>
                 </div>
 
                 <!-- Carousel Controls -->
-                <div class="flex justify-center gap-4 mt-8">
-                    <button @click="carouselIndex = Math.max(0, carouselIndex - 1)" class="p-2 bg-white rounded-full hover:bg-gray-100 transition shadow-md">
-                        <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                        </svg>
-                    </button>
-                    <button @click="carouselIndex = Math.min(4, carouselIndex + 1)" class="p-2 bg-white rounded-full hover:bg-gray-100 transition shadow-md">
-                        <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stores Section -->
-    <section id="stores" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-4xl md:text-5xl font-black text-center mb-4">Cửa hàng của chúng tôi</h2>
-            <p class="text-center text-gray-600 mb-12 text-lg">Ghé thăm các chi nhánh gần nhất</p>
-
-          <div class="grid md:grid-cols-2 gap-8 mb-12">
-                                <div class="bg-gray-50 p-8 rounded-2xl hover:shadow-lg transition">
-                    <h3 class="text-2xl font-bold mb-4">Chi Nhánh 1 - Biên Hoà</h3>
-                    <p class="text-gray-600 mb-2">📍 159 Hà Huy Giáp, Phường Quyết Thắng, TP. Biên Hoà, Đồng Nai</p>
-                    <p class="text-gray-600 mb-4">☎️ 0903 456 789</p>
-                </div>
-
-                                <div class="bg-gray-50 p-8 rounded-2xl hover:shadow-lg transition">
-                    <h3 class="text-2xl font-bold mb-4">Chi Nhánh 2 - Biên Hoà</h3>
-                    <p class="text-gray-600 mb-2">📍 19 Đường D4, KDC D2D, Phường Thống Nhất, TP. Biên Hoà, Đồng Nai</p>
-                    <p class="text-gray-600 mb-4">☎️ 0903 456 790</p>
-                </div>
-            </div>
-            <div class="bg-gradient-to-r from-green-700 to-green-900 text-white p-12 rounded-2xl text-center">
-                <h3 class="text-3xl font-bold mb-4">Sắp khai trương chi nhánh mới!</h3>
-                <p class="text-lg mb-6">Hồ Chí Minh, Đà Nẵng, Hải Phòng sắp ra mắt trong tháng 6</p>
-                <button class="px-8 py-3 bg-white text-green-700 font-bold rounded-full hover:bg-gray-100 transition">
-                    Đăng ký thông báo
+                <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Franchise Section -->
-    <section id="franchise" class="py-20 bg-gray-50">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-4xl md:text-5xl font-black mb-6">Trở thành Partner</h2>
-            <p class="text-gray-600 text-lg mb-8">Cơ hội kinh doanh tuyệt vời với thương hiệu Hai Chấm Năm</p>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-black text-center mb-12">Liên Hệ Chúng Tôi</h2>
             
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
-                <div class="bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-3xl mb-3">💰</div>
-                    <h3 class="font-bold text-lg mb-2">Vốn khởi động</h3>
-                    <p class="text-gray-600">Từ 100 triệu VND</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Store Info -->
+                <div class="space-y-6" id="storeInfo">
+                    <!-- Stores will be inserted here by JavaScript -->
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-3xl mb-3">📈</div>
-                    <h3 class="font-bold text-lg mb-2">ROI</h3>
-                    <p class="text-gray-600">6-12 tháng</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-3xl mb-3">🎯</div>
-                    <h3 class="font-bold text-lg mb-2">Support</h3>
-                    <p class="text-gray-600">Hỗ trợ 100%</p>
+
+                <!-- Map Placeholder -->
+                <div class="bg-gray-200 rounded-xl overflow-hidden h-96 flex items-center justify-center">
+                    <div class="text-center">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <p class="text-gray-600">Google Maps Integration</p>
+                    </div>
                 </div>
             </div>
-
-            <button class="px-8 py-4 bg-green-700 text-white font-bold text-lg rounded-full hover:bg-green-800 transition transform hover:scale-105 shadow-lg">
-                Liên hệ ngay
-            </button>
         </div>
     </section>
 
     <!-- Floating Action Button -->
-    <button @click="toggleFloatingMenu()" :class="floatingMenuOpen ? 'bg-red-600' : 'bg-green-700'" class="floating-btn fixed bottom-8 right-8 w-16 h-16 rounded-full text-white shadow-xl flex items-center justify-center font-bold text-2xl hover:scale-110 transition z-40">
-        {{ floatingMenuOpen ? '✕' : '📞' }}
-    </button>
-
-    <!-- Floating Menu -->
-    <div x-show="floatingMenuOpen" class="fixed bottom-24 right-8 bg-white rounded-2xl shadow-2xl overflow-hidden z-40 w-64" x-transition>
-        <div class="p-4">
-           <button class="w-full flex items-center gap-3 p-3 hover:bg-green-50 rounded-lg transition">
-                <span class="text-2xl">☎️</span>
-                <div class="text-left">
-                    <p class="font-semibold">Hotline</p>
-                    <p class="text-sm text-gray-600">1900 1234</p>
-                </div>
-            </button>
-            <a href="https://www.facebook.com/haichamnammatcha?locale=vi_VN" target="_blank" class="w-full flex items-center gap-3 p-3 hover:bg-blue-50 rounded-lg transition mt-2">
-                <span class="text-2xl text-blue-600">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </span>
-                <div class="text-left">
-                    <p class="font-semibold text-gray-800">Facebook</p>
-                </div>
-            </a>
-            <a href="https://www.instagram.com/tiemtrahaichamnam/" target="_blank" class="w-full flex items-center gap-3 p-3 hover:bg-pink-50 rounded-lg transition mt-2">
-                <span class="text-2xl text-pink-600">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                </span>
-                <div class="text-left">
-                    <p class="font-semibold text-gray-800">Instagram</p>
-                </div>
-            </a>
-            <button class="w-full flex items-center gap-3 p-3 hover:bg-green-50 rounded-lg transition">
-                <span class="text-2xl">☎️</span>
-                <div class="text-left">
-                    <p class="font-semibold">Hotline</p>
-                    <p class="text-sm text-gray-600">1900 1234</p>
-                </div>
-            </button>
-        </div>
+    <div id="floatingBtn" class="floating-action-btn" style="background: linear-gradient(135deg, var(--matcha-green) 0%, #9CCC65 100%);">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.95 21H4.05C2.92 21 2 20.08 2 18.95v-13.9C2 3.92 2.92 3 4.05 3h13.9c1.13 0 2.05.92 2.05 2.05v13.9c0 1.13-.92 2.05-2.05 2.05zm-5.08-18h-3.74v2.05h3.74V3zm5.08 3.08h-16.9v11.79h16.9V6.08zm-6.24 5.58l2.53 3.23h-2.1l-2.23-2.85-2.23 2.85h-2.1l2.53-3.23-2.53-3.23h2.1l2.23 2.85 2.23-2.85h2.1l-2.53 3.23z"/>
+        </svg>
     </div>
 
-    <!-- Slide-out Cart -->
-    <div x-show="cartOpen" class="fixed inset-0 z-30 bg-black/30" @click="toggleCart()" x-transition></div>
-    
-    <div :class="cartOpen ? 'translate-x-0' : 'translate-x-full'" class="fixed right-0 top-0 h-screen w-full md:w-96 bg-white slide-out-cart z-30 transition-transform duration-300 flex flex-col">
-        <!-- Cart Header -->
-        <div class="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 class="text-2xl font-bold">Giỏ hàng</h2>
-            <button @click="toggleCart()" class="p-2 hover:bg-gray-100 rounded-lg transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+    <!-- Floating Menu -->
+    <div id="floatingMenu" class="fixed bottom-24 right-8 z-40 space-y-3 floating-menu-hidden">
+        <a href="https://zalo.me/123456789" target="_blank" class="flex items-center justify-end gap-3 group">
+            <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Zalo</span>
+            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-7 h-7 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
                 </svg>
-            </button>
-        </div>
-
-        <!-- Cart Items -->
-        <div class="flex-1 overflow-y-auto p-6">
-            <template x-if="cartItems.length === 0">
-                <div class="text-center py-12">
-                    <p class="text-gray-500 text-lg">Giỏ hàng trống</p>
-                    <p class="text-gray-400">Hãy thêm một số đồ uống yêu thích</p>
-                </div>
-            </template>
-
-            <div class="space-y-4">
-                <template x-for="(item, idx) in cartItems" :key="idx">
-                    <div class="bg-gray-50 p-4 rounded-lg flex items-center justify-between">
-                        <div>
-                            <p class="font-semibold" x-text="item.name"></p>
-                            <p class="text-green-700 font-bold" x-text="`${item.price.toLocaleString('vi-VN')}đ`"></p>
-                        </div>
-                        <button @click="removeFromCart(idx)" class="text-red-600 hover:text-red-800 font-bold">
-                            ✕
-                        </button>
-                    </div>
-                </template>
             </div>
-        </div>
+        </a>
+        <a href="tel:0903456789" class="flex items-center justify-end gap-3 group">
+            <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Hotline</span>
+            <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                </svg>
+            </div>
+        </a>
+        <a href="https://facebook.com/haichiamnam" target="_blank" class="flex items-center justify-end gap-3 group">
+            <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Facebook</span>
+            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-7 h-7 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </div>
+        </a>
+        <a href="https://instagram.com/haichiamnam" target="_blank" class="flex items-center justify-end gap-3 group">
+            <span class="bg-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap">Instagram</span>
+            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-7 h-7 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/>
+                </svg>
+            </div>
+        </a>
+    </div>
 
-        <!-- Discount Code -->
-        <div class="border-t border-gray-200 p-6">
-            <div class="mb-6">
-                <label class="block text-sm font-semibold mb-2">Mã giảm giá</label>
-                <input type="text" x-model="discountCode" placeholder="Nhập mã giảm giá..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700">
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 transition overlay-hidden"></div>
+
+    <!-- Slide-out Cart -->
+    <div id="cartPanel" class="fixed right-0 top-0 h-screen w-full md:w-96 bg-white z-40 overflow-y-auto slide-out-cart hidden-cart">
+        <div class="p-6 space-y-6">
+            <!-- Header -->
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-black">Giỏ Hàng</h2>
+                <button id="closeCartBtn" class="p-2 hover:bg-gray-100 rounded-lg transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cartItemsList" class="space-y-4">
+                <p class="text-center text-gray-500 py-8">Giỏ hàng trống</p>
+            </div>
+
+            <!-- Discount Code -->
+            <div class="space-y-2 pt-4 border-t">
+                <label class="block font-bold">Mã Giảm Giá</label>
+                <div class="flex gap-2">
+                    <input id="discountInput" type="text" placeholder="Nhập mã..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                    <button id="applyDiscountBtn" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 font-bold rounded-lg transition">
+                        Áp dụng
+                    </button>
+                </div>
             </div>
 
             <!-- Total -->
-            <div class="space-y-2 mb-6">
+            <div class="space-y-3 pt-4 border-t">
                 <div class="flex justify-between">
-                    <span>Tổng cộng:</span>
-                    <span class="font-bold" x-text="`${totalPrice.toLocaleString('vi-VN')}đ`"></span>
+                    <span>Tạm tính:</span>
+                    <span id="subtotal">₫0</span>
                 </div>
-                <div class="flex justify-between text-green-700 font-semibold" x-show="discountCode">
+                <div id="discountDisplay" class="flex justify-between text-green-600" style="display: none;">
                     <span>Giảm giá:</span>
-                    <span x-text="`-${(totalPrice * 0.1).toLocaleString('vi-VN')}đ`"></span>
+                    <span id="discountAmount">-₫0</span>
                 </div>
-                <div class="pt-2 border-t border-gray-200 flex justify-between text-lg font-bold">
-                    <span>Thanh toán:</span>
-                    <span x-text="`${(discountCode ? totalPrice * 0.9 : totalPrice).toLocaleString('vi-VN')}đ`"></span>
+                <div class="flex justify-between text-xl font-black">
+                    <span>Tổng:</span>
+                    <span id="total">₫0</span>
                 </div>
             </div>
 
-            <button class="w-full px-4 py-3 bg-green-700 text-white font-bold rounded-lg hover:bg-green-800 transition">
-                Đặt hàng ngay
+            <!-- Checkout Button -->
+            <button id="checkoutBtn" class="w-full py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition opacity-50 cursor-not-allowed">
+                Thanh Toán
             </button>
         </div>
     </div>
 
     <script>
-        function appData() {
-            return {
-                mobileMenuOpen: false,
-                cartOpen: false,
-                floatingMenuOpen: false,
-                cartItems: [],
-                discountCode: '',
-                
-                toggleMenu() {
-                    this.mobileMenuOpen = !this.mobileMenuOpen;
-                },
+        // App State
+        const appState = {
+            activeTab: 'matcha',
+            carouselIndex: 0,
+            floatingMenuOpen: false,
+            cart: [],
+            discountCode: '',
+            discountAmount: 0,
 
-                toggleCart() {
-                    this.cartOpen = !this.cartOpen;
-                },
+            menuData: {
+                matcha: [
+                    { id: 1, name: 'Matcha Latte', description: 'Matcha truyền thống pha với sữa', price: 45000 },
+                    { id: 2, name: 'Matcha Frappé', description: 'Matcha lạnh với đá và whipped cream', price: 55000 },
+                    { id: 3, name: 'Matcha Lemonade', description: 'Matcha kết hợp chanh tươi', price: 48000 },
+                    { id: 4, name: 'Matcha Cheesecake', description: 'Matcha với phô mai mịn', price: 60000 }
+                ],
+                houjicha: [
+                    { id: 5, name: 'Houjicha Latte', description: 'Houjicha pha với sữa thơm nồng', price: 42000 },
+                    { id: 6, name: 'Houjicha Frappé', description: 'Houjicha lạnh với đá', price: 52000 },
+                    { id: 7, name: 'Houjicha Affogato', description: 'Houjicha nóng với kem vanilla', price: 58000 },
+                    { id: 8, name: 'Houjicha Smoothie', description: 'Houjicha với trái cây tươi', price: 55000 }
+                ],
+                coffee: [
+                    { id: 9, name: 'Espresso', description: 'Cà phê đen đậm đà', price: 38000 },
+                    { id: 10, name: 'Cappuccino', description: 'Cà phê với bột cacao', price: 45000 },
+                    { id: 11, name: 'Iced Americano', description: 'Cà phê đen lạnh', price: 40000 },
+                    { id: 12, name: 'Cortado', description: 'Cà phê pha sữa cân bằng', price: 42000 }
+                ]
+            },
 
-                toggleFloatingMenu() {
-                    this.floatingMenuOpen = !this.floatingMenuOpen;
-                },
+            reviews: [
+                { id: 1, text: 'Matcha tại Hai Chấm Năm quả thực tuyệt vời! Hương vị đặc biệt, không bao giờ uống ở đâu mà ngon bằng.', author: 'Nguyễn Thị Linh' },
+                { id: 2, text: 'Giao hàng siêu nhanh, chỉ 20 phút đã có được món ngon, tươi mới. Sẽ tiếp tục order thường xuyên.', author: 'Trần Văn Hùng' },
+                { id: 3, text: 'Không chỉ ngon, staff còn rất thân thiện. Quán có vibe tuyệt vời, perfect cho Instagram!', author: 'Phạm Minh Hoa' },
+                { id: 4, text: 'Giá hợp lý cho chất lượng tuyệt vời. Đã recommend cho bạn bè, ai cũng thích!', author: 'Lê Quốc Bảo' }
+            ],
 
-                addToCart(name, price) {
-                    this.cartItems.push({ name, price });
-                    this.cartOpen = true;
-                },
+            stores: [
+                { id: 1, name: 'Chi Nhánh 1 - Biên Hoà', address: '159 Hà Huy Giáp, Phường Quyết Thắng, TP. Biên Hoà, Đồng Nai', phone: '0903456789' },
+                { id: 2, name: 'Chi Nhánh 2 - Biên Hoà', address: '19 Đường D4, KDC D2D, Phường Thống Nhất, TP. Biên Hoà, Đồng Nai', phone: '0903456790' }
+            ],
 
-                removeFromCart(idx) {
-                    this.cartItems.splice(idx, 1);
-                },
+            get cartCount() {
+                return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+            },
 
-                get totalPrice() {
-                    return this.cartItems.reduce((sum, item) => sum + item.price, 0);
-                }
+            get cartTotal() {
+                return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            },
+
+            getMenuItems() {
+                return this.menuData[this.activeTab] || [];
             }
+        };
+
+        // Utility Functions
+        function formatPrice(price) {
+            return '₫' + price.toLocaleString('vi-VN');
         }
+
+        function addToCart(item) {
+            const existing = appState.cart.find(c => c.id === item.id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                appState.cart.push({ ...item, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const cartCount = document.getElementById('cartCount');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (appState.cartCount > 0) {
+                cartBadge.classList.remove('hidden');
+                cartCount.textContent = appState.cartCount;
+                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                checkoutBtn.classList.add('hover:shadow-lg');
+            } else {
+                cartBadge.classList.add('hidden');
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                checkoutBtn.classList.remove('hover:shadow-lg');
+            }
+
+            // Render cart items
+            const cartItemsList = document.getElementById('cartItemsList');
+            if (appState.cart.length === 0) {
+                cartItemsList.innerHTML = '<p class="text-center text-gray-500 py-8">Giỏ hàng trống</p>';
+            } else {
+                cartItemsList.innerHTML = appState.cart.map(item => `
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-sm text-gray-600">x${item.quantity}</p>
+                        </div>
+                        <p class="font-bold text-green-600">${formatPrice(item.price * item.quantity)}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Update totals
+            document.getElementById('subtotal').textContent = formatPrice(appState.cartTotal);
+            document.getElementById('total').textContent = formatPrice(appState.cartTotal - appState.discountAmount);
+        }
+
+        function applyDiscount() {
+            const discounts = {
+                'SAVE10': 0.1,
+                'SAVE20': 0.2,
+                'HAI5': 0.15
+            };
+            
+            const rate = discounts[appState.discountCode] || 0;
+            appState.discountAmount = Math.floor(appState.cartTotal * rate);
+
+            const discountDisplay = document.getElementById('discountDisplay');
+            if (appState.discountAmount > 0) {
+                discountDisplay.style.display = 'flex';
+                document.getElementById('discountAmount').textContent = '-' + formatPrice(appState.discountAmount);
+            } else {
+                discountDisplay.style.display = 'none';
+            }
+
+            document.getElementById('total').textContent = formatPrice(appState.cartTotal - appState.discountAmount);
+        }
+
+        // Menu Rendering
+        function renderMenuItems() {
+            const menuItemsContainer = document.getElementById('menuItems');
+            const items = appState.getMenuItems();
+            
+            menuItemsContainer.innerHTML = items.map(item => `
+                <div class="menu-item-card bg-white p-6 rounded-xl border border-gray-200">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-bold text-lg">${item.name}</h3>
+                            <p class="text-sm text-gray-600">${item.description}</p>
+                        </div>
+                        <span class="text-lg font-bold text-green-600">${formatPrice(item.price)}</span>
+                    </div>
+                    <button onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})" class="w-full py-2 bg-gradient-to-r from-green-400 to-green-600 text-white font-bold rounded-lg hover:shadow-lg transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                        Thêm
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Reviews Carousel
+        function renderCarousel() {
+            const carouselContainer = document.getElementById('carouselContainer');
+            carouselContainer.innerHTML = appState.reviews.map(review => `
+                <div class="carousel-item">
+                    <div class="bg-gradient-to-br from-green-50 to-white p-8 md:p-12 min-h-64 flex flex-col justify-center">
+                        <div class="flex gap-1 mb-4">
+                            ${[...Array(5)].map(() => '<svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
+                        </div>
+                        <p class="text-xl text-gray-700 mb-6 italic">${review.text}</p>
+                        <p class="font-bold">${review.author}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCarouselPosition();
+        }
+
+        function updateCarouselPosition() {
+            const container = document.getElementById('carouselContainer');
+            container.style.transform = `translateX(-${appState.carouselIndex * 100}%)`;
+        }
+
+        // Stores Rendering
+        function renderStores() {
+            const storeInfo = document.getElementById('storeInfo');
+            storeInfo.innerHTML = appState.stores.map(store => `
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg transition">
+                    <h3 class="font-bold text-lg mb-4">${store.name}</h3>
+                    <p class="text-gray-600 mb-3 flex items-start gap-3">
+                        <svg class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        <span class="text-sm">${store.address}</span>
+                    </p>
+                    <p class="text-gray-600 flex items-center gap-3">
+                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                        </svg>
+                        <a href="tel:${store.phone}" class="hover:text-green-600 transition">${store.phone}</a>
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render
+            renderMenuItems();
+            renderCarousel();
+            renderStores();
+
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('tab-active', 'text-green-600');
+                        b.classList.add('text-gray-600');
+                    });
+                    e.target.classList.add('tab-active', 'text-green-600');
+                    appState.activeTab = e.target.dataset.tab;
+                    renderMenuItems();
+                });
+            });
+
+            // Carousel controls
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                appState.carouselIndex = appState.carouselIndex > 0 ? appState.carouselIndex - 1 : appState.reviews.length - 1;
+                updateCarouselPosition();
+            });
+
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                appState.carouselIndex = appState.carouselIndex < appState.reviews.length - 1 ? appState.carouselIndex + 1 : 0;
+                updateCarouselPosition();
+            });
+
+            // Floating menu
+            document.getElementById('floatingBtn').addEventListener('click', () => {
+                appState.floatingMenuOpen = !appState.floatingMenuOpen;
+                const floatingMenu = document.getElementById('floatingMenu');
+                if (appState.floatingMenuOpen) {
+                    floatingMenu.classList.remove('floating-menu-hidden');
+                    floatingMenu.classList.add('floating-menu-visible');
+                } else {
+                    floatingMenu.classList.add('floating-menu-hidden');
+                    floatingMenu.classList.remove('floating-menu-visible');
+                }
+            });
+
+            // Cart management
+            document.getElementById('cartIconBtn').addEventListener('click', () => {
+                const cartPanel = document.getElementById('cartPanel');
+                const cartOverlay = document.getElementById('cartOverlay');
+                cartPanel.classList.remove('hidden-cart');
+                cartPanel.classList.add('visible-cart', 'slide-in');
+                cartOverlay.classList.remove('overlay-hidden');
+                cartOverlay.classList.add('overlay-visible');
+            });
+
+            document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+            document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+            function closeCart() {
+                const cartPanel = document.getElementById('cartPanel');
+                const cartOverlay = document.getElementById('cartOverlay');
+                cartPanel.classList.add('hidden-cart');
+                cartPanel.classList.remove('visible-cart');
+                cartOverlay.classList.add('overlay-hidden');
+                cartOverlay.classList.remove('overlay-visible');
+            }
+
+            // Discount
+            document.getElementById('applyDiscountBtn').addEventListener('click', () => {
+                appState.discountCode = document.getElementById('discountInput').value;
+                applyDiscount();
+            });
+
+            // Initial UI update
+            updateCartUI();
+        });
     </script>
 </body>
 </html>
